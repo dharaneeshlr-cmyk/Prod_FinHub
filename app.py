@@ -1887,11 +1887,11 @@ if __name__ == '__main__':
     os.makedirs(DATA_DIR, exist_ok=True)
     init_db()
     init_kite_db()
-    port = int(os.environ.get('PORT', 5000))
+    port = int(os.environ.get('PORT', 8080))
     debug = not os.environ.get('RENDER', False)
     host = '0.0.0.0' if os.environ.get('RENDER') else '127.0.0.1'
     print(f"🚀 FinHub running at http://{host}:{port}")
     print("👥 Multi-user mode — /register to create accounts")
     ab_routes = [r for r in app.url_map.iter_rules() if '/ab/' in r.rule]
     print(f"🧺 AutoBasket: {len(ab_routes)} routes registered" if ab_routes else "❌ AutoBasket routes NOT found!")
-    app.run(debug=debug, host=host, port=port)
+    app.run(host="0.0.0.0", port=8080)
